@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search Reservations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Hotel Reservation</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <h3 class="mb-4">Search Your Bookings</h3>
+    <form action="/reservation/search" method="get" class="mb-5">
+        <div class="input-group w-50">
+            <input type="number" class="form-control" name="customerId" placeholder="Enter Customer ID" required>
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div th:if="${reservations != null}">
+        <h4>Your Reservations</h4>
+        <table class="table table-striped table-bordered mt-3">
+            <thead class="table-dark">
+            <tr>
+                <th>Booking ID</th>
+                <th>Room Type</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Total Paid</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="res : ${reservations}">
+                <td th:text="${res.reservationId}"></td>
+                <td th:text="${res.room.type}"></td>
+                <td th:text="${res.checkInDate}"></td>
+                <td th:text="${res.checkOutDate}"></td>
+                <td th:text="${'$' + res.totalAmount}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <div th:if="${#lists.isEmpty(reservations)}" class="alert alert-info">No reservations found for this ID.</div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book a Room</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Hotel Reservation</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Book a Room</h3>
+                    <form action="/reservation/book" method="post">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="customerId" class="form-label">Customer ID</label>
+                                <input type="number" class="form-control" id="customerId" name="customerId" placeholder="Enter your ID" required>
+                                <small class="text-muted">You must be registered first.</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="roomId" class="form-label">Select Room</label>
+                                <select class="form-select" id="roomId" name="roomId" required>
+                                    <option value="" disabled selected>Select an available room</option>
+                                    <option th:each="room : ${rooms}" th:value="${room.roomId}" th:text="${room.type + ' - $' + room.price + '/night'}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="checkInDate" class="form-label">Check-in Date</label>
+                                <input type="date" class="form-control" id="checkInDate" name="checkInDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="checkOutDate" class="form-label">Check-out Date</label>
+                                <input type="date" class="form-control" id="checkOutDate" name="checkOutDate" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Proceed to Payment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
